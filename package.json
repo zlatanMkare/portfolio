@@ -1,26 +1,30 @@
 {
-  "name": "nuxt-animation",
-  "version": "1.0.0",
-  "description": "Nuxt.js project",
-  "author": "job gathu <jobgathuyahoo@yahoo.com>",
+  "name": "job-njoroge-portfolio",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
-    "start": "nuxt start",
     "generate": "nuxt generate",
-    "lint": "eslint --ext .js,.vue --ignore-path .gitignore .",
-    "precommit": "npm run lint"
+    "preview": "serve .output/public",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "check": "node scripts/check-output.mjs",
+    "verify": "npm run typecheck && npm run generate && npm run check"
   },
   "dependencies": {
-    "gsap": "3.12.7",
-    "nuxt": "3.16.1"
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@nuxt/content": "^3.17.0",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
-    "babel-eslint": "10.1.0",
-    "eslint": "9.23.0",
-    "eslint-friendly-formatter": "4.0.1",
-    "eslint-loader": "4.0.2",
-    "eslint-plugin-vue": "10.0.0"
+    "@types/node": "^24.19.5",
+    "serve": "^14.2.8",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.4.4"
   }
 }
