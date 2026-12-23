@@ -3,7 +3,9 @@ import { join, relative, resolve } from 'node:path'
 
 const root = process.cwd()
 const contentDir = resolve(root, 'content')
-const outDir = resolve(root, '.output/public')
+// Local builds write .output/public; Netlify's netlify-static preset writes dist.
+const localOutput = resolve(root, '.output/public')
+const outDir = existsSync(localOutput) ? localOutput : resolve(root, 'dist')
 
 function collectContentRoutes(dir, base = dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

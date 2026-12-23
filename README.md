@@ -4,7 +4,7 @@ Personal portfolio and CSS Lab for Job Njoroge. Built with Nuxt 4, Nuxt Content 
 
 - **Stack:** Nuxt `4.7.1`, `@nuxt/content` `3.17.0`, `@nuxtjs/color-mode` `4.2.0`, Vue `3.5`, TypeScript
 - **Rendering:** static site generation (`nuxt generate`) with pre-rendered HTML and client hydration
-- **Hosting:** Netlify (`.output/public`), Node 24
+- **Hosting:** Netlify (`dist`), Node 24
 - **Fonts:** self-hosted Geist and Geist Mono via Fontsource
 - **Motion:** native View Transitions API + small IntersectionObserver reveal directive, no animation library
 
@@ -162,7 +162,7 @@ The form posts URL-encoded data to `/__forms.html` and shows an inline success o
 `netlify.toml` contains the build settings:
 
 - **Build command:** `npm run generate`
-- **Publish directory:** `.output/public`
+- **Publish directory:** `dist` — when Nuxt detects Netlify it uses the `netlify-static` preset and writes the static site to `dist/`. Locally `nuxt generate` writes `.output/public/` and exposes the same folder through a `dist` symlink.
 - **Node:** `24`
 - Security headers, long-lived caching for `/_nuxt/*`, and redirects for old URLs (`/portfolio` and `/projects` → `/#work`, `/resume` → `/cv`)
 

@@ -1,6 +1,7 @@
 [build]
   command = "npm run generate"
-  publish = ".output/public"
+  # On Netlify, Nuxt uses the netlify-static preset and writes the static site to dist/.
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "24"
